@@ -100,6 +100,7 @@ fun HomeBody(
             is StatusUiSiswa.Loading -> LoadingScreen()
             is StatusUiSiswa.Success -> DaftarSiswa(
                 itemSiswa = statusUiSiswa.siswa,
+                onSiswaClick = { onSiswaClick(it.id) }
             )
             is StatusUiSiswa.Error -> ErrorScreen(
                 retryAction,
@@ -139,6 +140,7 @@ fun ErrorScreen(retryAction: () -> Unit, modifier: Modifier = Modifier) {
 fun DaftarSiswa(
     itemSiswa: List<DataSiswa>,
     //edit 1.4 : tambahkan parameter onSiswaClick
+    onSiswaClick: (DataSiswa) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(modifier = Modifier) {
