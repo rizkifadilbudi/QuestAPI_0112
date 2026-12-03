@@ -93,10 +93,34 @@ private fun BodyDetailDataSiswa(
     ) {
         when (statusUIDetail) {
             is StatusUIDetail.Loading -> LoadingScreen()
-            is StatusUIDetail.Success -> {
-                // konten detail siswa
-            }
+            is StatusUIDetail.Success -> DetailDataSiswa(
+                siswa = statusUIDetail.satuSiswa,
+                onDelete = onDelete,
+                modifier = Modifier.fillMaxWidth()
+            )
             is StatusUIDetail.Error -> ErrorScreen(retryAction = {})
+        }
+    }
+}
+
+@Composable
+fun DetailDataSiswa(
+    siswa: DataSiswa,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var deleteConfirmationRequired by rememberSaveable { mutableStateOf(false) }
+
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
+    ) {
+        OutlinedButton(
+            onClick = { deleteConfirmationRequired = true },
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(stringResource(R.string.delete))
         }
     }
 }
