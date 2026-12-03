@@ -1,6 +1,7 @@
 package com.example.pertemuan11.view
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -149,7 +150,8 @@ fun DaftarSiswa(
                 siswa = person,
                 modifier = Modifier
                     .padding(dimensionResource(id = R.dimen.padding_small))
-                //edit 1.5 : tambahkan modifier clickable
+                    //edit 1.5 : tambahkan modifier clickable
+                    .clickable { onSiswaClick(person) }
             )
         }
     }
