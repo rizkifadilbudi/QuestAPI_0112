@@ -80,3 +80,23 @@ fun DetailSiswaScreen(
         Column(modifier = Modifier.padding(innerPadding)) {}
     }
 }
+
+@Composable
+private fun BodyDetailDataSiswa(
+    statusUIDetail: StatusUIDetail,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.padding(dimensionResource(id = R.dimen.padding_medium)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
+    ) {
+        when (statusUIDetail) {
+            is StatusUIDetail.Loading -> LoadingScreen()
+            is StatusUIDetail.Success -> {
+                // konten detail siswa
+            }
+            is StatusUIDetail.Error -> ErrorScreen(retryAction = {})
+        }
+    }
+}
